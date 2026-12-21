@@ -210,6 +210,25 @@
   grid-template-columns: 380px 1fr;
   flex: 1;
   overflow: hidden;
+  transition: opacity 150ms ease-in-out;
+}
+
+/* Transition constraint for HTMX code-switching: fade only the content body,
+   keeping the sidebar and header/chrome static to prevent ghosting. */
+#code-view.htmx-swapping .cv-body,
+#code-view.htmx-settling .cv-body {
+  opacity: 0;
+}
+/* Counteract any broad global transitions that might fade the entire page container. */
+#code-view.htmx-swapping,
+#code-view.htmx-settling {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-body {
+    transition: none !important;
+  }
 }
 
 /* Tracks column */
